@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Simple Visualization Language Schema",
+  "description": "A simple visualization language schema",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/definitions/visualization" },
+    { "$ref": "#/definitions/layout" }
+  ],
+  "definitions": {
+    "visualization": {
+        "type": "object",
+        "properties": {
+            "type": { "const": "visualization" },
+            "mark": {
+                "enum": [
+                    "bar",
+                    "line",
+                    "point",
+                    "area"
+                ]
+            },
+            "encoding": {
+                "type": "object",
+                "properties": {
+                    "x": {
+                        "type": "object",
+                        "properties": {
+                            "field": { "type": "string" }
+                        }
+                    },
+                    "y": {
+                        "type": "object",
+                        "properties": {
+                            "field": { "type": "string" }
+                        }
+                    },
+                    "color": {
+                        "type": "object",
+                        "properties": {
+                            "field": { "type": "string" }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "layout": {
+        "type": "object",
+        "properties": {
+            "type": { "const": "layout" },
+            "direction": {
+                "enum": [
+                    "vertical",
+                    "horizontal"
+                ]
+            },
+            "gap": {
+                "type": "string"
+            },
+            "children": {
+                "type": "array",
+                "items": {
+                    "oneOf": [
+                        { "$ref": "#/definitions/visualization" },
+                        { "$ref": "#/definitions/layout" }
+                    ]
+                }
+            }
+        }
+    }
+  }
+}

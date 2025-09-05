@@ -1,0 +1,16 @@
+{
+    "type": "layout",
+    "direction": "vertical",
+    "gap": "10px",
+    "children": [
+        {
+            "type": "visualization",
+            "mark": "point",
+            "encoding": {
+                "x": {"field": "alpha"},
+                "y": {"field": "beta"},
+                "color": {"field": "group"}
+            }
+        }
+    ]
+}
